@@ -1,66 +1,103 @@
-Public Complaint Clustering & E‑Governance Dashboard
-An intelligent NLP‑driven complaint analysis system that automatically clusters large‑scale citizen complaints and presents actionable insights through an interactive dashboard, enabling data‑driven decision‑making for e‑governance.
+# 🏛️ Public Complaint Clustering & E-Governance Dashboard
 
-📌 Project Overview
-Government grievance portals receive thousands of citizen complaints daily in unstructured textual form. Manual analysis of such data is slow, inefficient, and error‑prone.
+An AI-powered analytics platform that transforms thousands of unstructured citizen complaints into meaningful insights for smarter governance. By leveraging Natural Language Processing (NLP) Machine Learning and interactive visualizations the system automatically identifies recurring public issues groups similar complaints and helps authorities make faster data-driven decisions.
 
-This project addresses the problem by:
+---
 
-Converting complaint text into semantic embeddings
+##  Why This Project?
 
-Grouping similar complaints using unsupervised machine learning
+Government grievance portals receive a massive number of complaints every day. Analyzing these complaints manually is time-consuming expensive and often ineffective.
 
-Storing results in a query‑efficient database
+This project automates the entire process by:
 
-Visualizing insights via an interactive dashboard
+* Understanding complaint text using transformer-based NLP models
+* Detecting patterns and grouping similar complaints automatically
+* Organizing results in a fast and searchable database
+* Providing a powerful dashboard for analysis and decision-making
 
-🎯 Key Features
-🔍 Automatic Complaint Clustering using MiniBatch K‑Means
+The result is a scalable solution that helps governments identify major public concerns prioritize issues and improve citizen services.
 
-🧠 Semantic Understanding with transformer‑based sentence embeddings
+---
 
-📊 Interactive Dashboard with filters, pagination, and charts
+##  Key Features
 
-🗂️ Fast Data Retrieval using SQLite database
+###  Intelligent Complaint Understanding
 
-📉 UMAP Visualization for cluster validation
+Uses transformer based sentence embeddings (MiniLM) to capture the semantic meaning of complaints rather than relying on simple keyword matching.
 
-📥 CSV Export for reporting and analysis
+###  Automatic Complaint Clustering
 
-🧩 System Architecture
-Synthetic / Real Complaint Data
-            ↓
-      Text Preprocessing (NLP)
-            ↓
-   Sentence Embeddings (MiniLM)
-            ↓
-   Clustering (MiniBatch K‑Means)
-            ↓
-        SQLite Database
-            ↓
-     Streamlit Dashboard UI
-⚙️ Technologies Used
-Programming Language: Python
+Groups thousands of similar complaints using MiniBatch K-Means clustering enabling quick identification of recurring issues.
 
-NLP: SentenceTransformers (all‑MiniLM‑L6‑v2), NLTK
+### 📊 Interactive Analytics Dashboard
 
-Machine Learning: Scikit‑Learn (MiniBatch K‑Means)
+Explore complaint trends through an intuitive Streamlit dashboard featuring:
 
-Dimensionality Reduction: UMAP
+* Cluster-wise complaint analysis
+* State and keyword-based filtering
+* Interactive charts and visualizations
+* Paginated complaint browsing
 
-Database: SQLite
+### ⚡ Efficient Data Management
 
-Visualization: Plotly
+Stores clustered complaints in SQLite for fast querying and seamless dashboard performance.
 
-Dashboard: Streamlit
+### Cluster Validation with UMAP
 
-Data Handling: Pandas, NumPy
+Visualizes complaint clusters in a lower dimensional space to validate clustering quality and discover hidden patterns.
 
-📁 Project Structure
+### Export & Reporting
+
+Download filtered datasets for reporting further analysis or administrative decision-making.
+
+---
+
+##  System Workflow
+
+```text
+Citizen Complaints
+        │
+        ▼
+Text Preprocessing
+        │
+        ▼
+Sentence Embeddings (MiniLM)
+        │
+        ▼
+MiniBatch K-Means Clustering
+        │
+        ▼
+SQLite Database
+        │
+        ▼
+Interactive Streamlit Dashboard
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Category                 | Technologies               |
+| ------------------------ | -------------------------- |
+| Programming Language     | Python                     |
+| NLP                      | SentenceTransformers, NLTK |
+| Machine Learning         | Scikit-Learn               |
+| Clustering               | MiniBatch K-Means          |
+| Dimensionality Reduction | UMAP                       |
+| Database                 | SQLite                     |
+| Visualization            | Plotly                     |
+| Dashboard                | Streamlit                  |
+| Data Processing          | Pandas, NumPy              |
+
+---
+
+## 📂 Project Structure
+
+```bash
 ├── synthetic_complaints.csv
-├── large_pipeline_200k.py        # ML pipeline (embeddings + clustering)
-├── import_to_sqlite.py           # Load clustered data into SQLite
-├── streamlit_sql_app.py          # Dashboard application
+├── large_pipeline_200k.py
+├── import_to_sqlite.py
+├── streamlit_sql_app.py
 ├── output/
 │   ├── embeddings_memmap.npy
 │   ├── labels_kmeans_k12.npy
@@ -70,69 +107,99 @@ Data Handling: Pandas, NumPy
 │   └── kmeans_topics_k12.json
 ├── requirements.txt
 └── README.md
-🚀 How to Run the Project
-1️⃣ Clone the Repository
+```
+
+---
+
+##  Getting Started
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/your-username/public-complaint-clustering-dashboard.git
 cd public-complaint-clustering-dashboard
-2️⃣ Install Dependencies
+```
+
+### 2. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-3️⃣ Run the ML Pipeline
+```
+
+### 3. Run the NLP & Clustering Pipeline
+
+```bash
 python large_pipeline_200k.py
-This will:
+```
 
-Generate sentence embeddings
+This step:
 
-Perform clustering
+* Generates semantic embeddings
+* Clusters complaints
+* Creates UMAP visualizations
+* Saves processed outputs
 
-Compute UMAP visualization
+### 4. Import Data into SQLite
 
-Save clustered results
-
-4️⃣ Import Data into SQLite
+```bash
 python import_to_sqlite.py
-5️⃣ Launch the Dashboard
+```
+
+### 5. Launch the Dashboard
+
+```bash
 streamlit run streamlit_sql_app.py
-📊 Dashboard Capabilities
-Filter complaints by cluster, state, and keywords
+```
 
-Paginated table view for large datasets
+---
 
-Cluster distribution bar chart (multi‑color)
+## 📈 Dashboard Highlights
 
-UMAP scatter plot for cluster validation
+* Filter complaints by cluster state or keywords
+* Explore complaint distributions through interactive charts
+* Visualize clusters using UMAP scatter plots
+* Browse large datasets with pagination
+* Export filtered complaint data as CSV
 
-Download filtered complaint data
+---
 
-🧪 Model Evaluation
-Since this is an unsupervised learning problem, traditional accuracy is not applicable.
+##  Evaluation Approach
 
-Evaluation methods used:
+As complaint clustering is an unsupervised learning task traditional accuracy metrics are not applicable.
 
-Silhouette Score for cluster quality
+The system is evaluated using:
 
-Keyword interpretability per cluster
+* **Silhouette Score** to measure cluster quality
+* **Topic Interpretability** through cluster keywords
+* **UMAP Visualization** for separation validation
+* **Domain Relevance Analysis** based on real world complaint categories
 
-UMAP visualization for separation validation
+---
 
-Domain knowledge alignment with real complaint categories
+##  Real-World Impact
 
-🌍 Real‑World Applications
-Smart governance & grievance redressal systems
+This platform can support:
 
-Complaint prioritization and issue tracking
+* Smart Governance Systems
+* Citizen Grievance Redressal Platforms
+* Complaint Prioritization & Tracking
+* Public Policy Planning
+* Resource Allocation Decisions
+* Large-Scale Public Feedback Analysis
 
-Policy planning and resource allocation
+---
 
-Scalable text analytics for public administration
+##  Future Improvements
 
-🔮 Future Enhancements
-Integration with real government complaint portals
+* Integration with live government complaint portals
+* Multilingual complaint processing
+* Sentiment and urgency detection
+* Real time complaint ingestion pipelines
+* Cloud deployment using AWS or Azure
+* LLM-powered complaint summarization and recommendations
 
-Multilingual complaint support
+---
 
-Sentiment and urgency analysis
+## Vision
 
-Real‑time streaming complaint ingestion
-
-Cloud deployment (AWS / Azure)
-
+The goal of this project is to bridge the gap between citizens and government institutions by transforming massive volumes of complaint data into actionable intelligence. By combining AI NLP and data visualization the platform enables faster responses better governance and more informed public sector decision making.
